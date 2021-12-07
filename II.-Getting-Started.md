@@ -192,7 +192,10 @@ class HttpNotifier implements NotifierInterface
 
 ```
 
-### EventBridge Example [Magento EventBridge Notifier](https://github.com/aligent/magento2-eventbridge-notifier)
+### EventBridge Example
+
+[Magento EventBridge Notifier](https://github.com/aligent/magento2-eventbridge-notifier)
+
 ```php
 <?php
 
