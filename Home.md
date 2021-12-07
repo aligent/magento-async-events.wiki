@@ -22,5 +22,11 @@ It is recommended that you install this module via composer. It is not published
 }
 ```
 
-then run
+Then run
 `composer require aligent/async-events` to require it as a dependency via composer
+
+**If you are using RabbitMQ, you need to make sure that a config for `amqp` is present in your `env.php`**
+
+Enable the module with
+1. `bin/magento module:enable Aligent_AsyncEvents`
+2. `bin/magento setup:upgrade`
