@@ -49,6 +49,7 @@ your `$data` array should look like
 $arguments = ['id' => $orderId];
 $data = ['sales.order.created', $this->json->serialize($arguments)]
 ```
+This is likely to change in a future major version where a `AsyncEventMessageInterface` would be passed instead of an array of two strings.
 
 Example:
 ```php
@@ -63,8 +64,6 @@ Example:
         $this->publisher->publish(QueueMetadataInterface::WEBHOOK_QUEUE, $data);
     }
 ```
-This is likely to change in a future major version where a `AsyncEventMessageInterface` would be passed instead of an array of two strings.
-
 
 ## Notifiers
 Each subscription might want to be handled a little differently. This is useful when each subscriber has their own preferred way of receiving notifications.
