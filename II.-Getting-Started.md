@@ -67,6 +67,37 @@ Example:
 ## Notifiers
 Each subscription might want to be handled a little differently. This is useful when each subscriber has their own preferred way of receiving notifications.
 
+Your notifiers must implement the `Aligent\AsyncEvents\Service\AsyncEvent\NotifierInterface`
+
+### Example:
+```php
+<?php
+
+namespace Aligent\AsyncEvents\Service\AsyncEvent;
+
+use Aligent\AsyncEvents\Api\Data\AsyncEventInterface;
+use Aligent\AsyncEvents\Helper\NotifierResult;
+
+class ExampleNotifier implements NotifierInterface
+{
+    /**
+     * {@inheritDoc}
+     */
+    public function notify(AsyncEventInterface $asyncEvent, array $data): NotifierResult
+    {
+        // Do something here with any data
+        $data = "Example notifier with some data: " . $data["objectId"];
+
+        $result = new NotifierResult();
+        $result->setSuccess(true);
+        $result->setSubscriptionId($asyncEvent->getSubscriptionId());
+        $result->setResponseData($data);
+
+        return $result;
+    }
+}
+```
+
 ## Creating Subscriptions
 Finally, to receive notifications of async events, you have to create subscribers. The module has a REST API to create and manage subscriptions.
 
