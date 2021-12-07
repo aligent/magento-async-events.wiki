@@ -19,6 +19,53 @@ Async events are defined in `etc/async_events.xml`. The definition only provides
 
 ## Dispatching Async Events
 
+Events are dispatched by simply publishing to the `EVENT_QUEUE`, however it needs to follow a certain structure.
+
+
+The `Magento\Framework\MessageQueue\PublisherInterface::publish` takes in two arguments
+```php
+public function publish($topicName, $data);
+```
+
+The first argument `$topicName` **SHOULD** be a string that's defined by the constant `\Aligent\AsyncEvents\Helper\QueueMetadataInterface::EVENT_QUEUE`
+
+The second argument `$data` follows a specific structure. It should contain an array of two strings.
+
+1. The first string specifies what `async_event` to dispatch. (anything that's defined in `async_events.xml`)
+2. The second string **SHOUD** be a JSON serialised string. The serialised string should contain the named arguments of the service method that resolves the async event.
+
+For example, if your service method was `Magento\Sales\Api\OrderRepositoryInterface::get` which takes in the following inputs
+
+```php
+/**
+ * @param int $id The order ID.
+ * @return \Magento\Sales\Api\Data\OrderInterface Order interface.
+ */
+public function get($id);
+```
+
+your `$data` array should look like
+```php
+$arguments = ['id' => $orderId];
+$data = ['sales.order.created', $this->json->serialize($arguments)]
+```
+
+Example:
+```php
+    public function execute(Observer $observer): void
+    {
+        /** @var Order $object */
+        $object = $observer->getEvent()->getData('order');
+
+        $arguments = ['id' => $object->getId()];
+        $data = ['sales.order.created', $this->json->serialize($arguments)];
+
+        $this->publisher->publish(QueueMetadataInterface::WEBHOOK_QUEUE, $data);
+    }
+```
+This is likely to change in a future major version where a `AsyncEventMessageInterface` would be passed instead of an array of two strings.
+
+
 ## Configuring Notifiers
 
 ## Creating Subscriptions
