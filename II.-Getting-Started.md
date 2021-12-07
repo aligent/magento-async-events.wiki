@@ -69,7 +69,7 @@ Each subscription might want to be handled a little differently. This is useful 
 
 Your notifiers must implement the `Aligent\AsyncEvents\Service\AsyncEvent\NotifierInterface`
 
-### Example:
+### HTTP Example
 ```php
 <?php
 
