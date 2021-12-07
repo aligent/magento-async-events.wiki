@@ -70,7 +70,7 @@ This is likely to change in a future major version where a `AsyncEventMessageInt
 Each subscription might want to be handled a little differently. This is useful when each subscriber has their own preferred way of receiving notifications.
 
 ## Creating Subscriptions
-Finally, to receive notifications of async events, you want to create subscribers. The module comes with a REST API to create and manage subscriptions.
+Finally, to receive notifications of async events, you have to create subscribers. The module has a REST API to create and manage subscriptions.
 
 ```json
 {
