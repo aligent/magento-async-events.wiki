@@ -7,7 +7,7 @@ Asynchronous events are defined in an `async_events.xml`. This is similar to def
 
 The above image describes the logical flow of a single asynchronous event dispatched to three subscribers. The event is dispatched from Magento and placed on a queue. Then it is picked up by a consumer that is responsible to dispatch the notifications to the subscribers in a way intended for them.
 
-For example, subscriber 1 and 2 might need want to be notified using REST and subscriber 3 might want to use gRPC.
+For example, subscriber 1 might want to be notified via REST, subscriber 2 via SOAP and subscriber 3 via gRPC.
 
 
 ### Example Async Event
