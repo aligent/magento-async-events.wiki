@@ -61,7 +61,7 @@ Example:
         $arguments = ['id' => $object->getId()];
         $data = ['sales.order.created', $this->json->serialize($arguments)];
 
-        $this->publisher->publish(QueueMetadataInterface::WEBHOOK_QUEUE, $data);
+        $this->publisher->publish(QueueMetadataInterface::EVENT_QUEUE, $data);
     }
 ```
 
