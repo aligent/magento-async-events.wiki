@@ -32,8 +32,9 @@ Enable the module with
 2. `bin/magento setup:upgrade`
 
 ## Reference Notifiers
+In your `di.xml` configure the following.
 
-```
+```php
     <preference for="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface"
                 type="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory" />
 
