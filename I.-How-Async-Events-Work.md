@@ -10,7 +10,7 @@ The above image describes the logical flow of a single asynchronous event dispat
 For example, subscriber 1 might want to be notified via REST, subscriber 2 via SOAP and subscriber 3 via gRPC.
 
 
-### Example Async Event
+## Example Async Event
 ```xml
     <async_event name="sales.order.created">
         <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
