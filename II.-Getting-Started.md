@@ -19,7 +19,7 @@ Async events are defined in `etc/async_events.xml`. The definition only provides
 
 ## Dispatching Async Events
 
-Events are dispatched by simply publishing to the `EVENT_QUEUE`, however it needs to follow a certain structure.
+Events are dispatched by simply publishing to the `EVENT_QUEUE` using the `Magento\Framework\MessageQueue\PublisherInterface`, however it needs to follow a certain structure.
 
 The `Magento\Framework\MessageQueue\PublisherInterface::publish` takes in two arguments
 ```php
