@@ -66,6 +66,19 @@ Example:
 This is likely to change in a future major version where a `AsyncEventMessageInterface` would be passed instead of an array of two strings.
 
 
-## Configuring Notifiers
+## Notifiers
+Each subscription might want to be handled a little differently. This is useful when each subscriber has their own preferred way of receiving notifications.
 
 ## Creating Subscriptions
+Finally, to receive notifications of async events, you want to create subscribers. The module comes with a REST API to create and manage subscriptions.
+
+```json
+{
+    "asyncEvent": {
+        "event_name": "sales.order.created",
+        "recipient_url": "https://example.com/order_created",
+        "verification_token": "fv38u07Wdh$R@mRd",
+        "metadata": "http"
+    }
+}
+```
