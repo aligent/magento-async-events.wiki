@@ -93,7 +93,7 @@ use Magento\Framework\Serialize\Serializer\Json;
 class HttpNotifier implements NotifierInterface
 {
     /**
-     * Hash algorithm. Changing this in future will be a breaking change
+     * Hash algorithm to use to sign.
      */
     const HASHING_ALGORITHM = 'sha256';
 
