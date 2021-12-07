@@ -18,3 +18,7 @@ Async events are defined in `etc/async_events.xml`. The definition only provides
    - `method` - The method which is executed and the return value is published to subscribers.
 
 ## Dispatching Async Events
+
+## Configuring Notifiers
+
+## Creating Subscriptions
