@@ -4,7 +4,7 @@
 2. **Subscribers**: is something that listens to one or several async events.
 
 ## Defining an Async Event
-Async events are defined in `etc/async_events.xml`. The definition only provides an acknowledgement to Magento that such an async event exist. It has to be dispatched by you at a place you find suitable.
+Async events are defined in `etc/async_events.xml`. The definition only provides an acknowledgement to Magento that such an async event exists. It has to be dispatched by you at a place you find suitable.
 
 ```xml
     <async_event name="sales.order.created">
@@ -20,7 +20,6 @@ Async events are defined in `etc/async_events.xml`. The definition only provides
 ## Dispatching Async Events
 
 Events are dispatched by simply publishing to the `EVENT_QUEUE`, however it needs to follow a certain structure.
-
 
 The `Magento\Framework\MessageQueue\PublisherInterface::publish` takes in two arguments
 ```php
