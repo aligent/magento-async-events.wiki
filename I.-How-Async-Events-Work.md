@@ -2,7 +2,8 @@ Asynchronous events are defined in an `async_events.xml`. This is similar to def
 
 
 
-![How It Works](https://user-images.githubusercontent.com/40108018/144949919-4639598e-1de4-4806-b662-60281468e81c.png)
+![How It Works](https://user-images.githubusercontent.com/40108018/144950864-3c60dd5b-4146-45b7-904d-5c6d25d2a1fd.png)
+
 
 The above image describes the logical flow of a single asynchronous event dispatched to three subscribers. The event is dispatched from Magento and placed on a queue. Then it is picked up by a consumer that is responsible to dispatch the notifications to the subscribers in a way intended for them.
 
