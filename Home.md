@@ -30,3 +30,18 @@ Then run
 Enable the module with
 1. `bin/magento module:enable Aligent_AsyncEvents`
 2. `bin/magento setup:upgrade`
+
+## Reference Notifiers
+
+```
+    <preference for="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface"
+                type="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory" />
+
+    <type name="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory">
+        <arguments>
+            <argument name="notifierClasses" xsi:type="array">
+                <item name="default" xsi:type="object">Aligent\AsyncEvent\Service\AsyncEvent\HttpNotifier</item>
+            </argument>
+        </arguments>
+    </type>
+```
