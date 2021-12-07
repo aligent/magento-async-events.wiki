@@ -15,7 +15,7 @@ It is recommended that you install this module via composer. It is not published
   // ...
   "repositories": [
     {
-      "type": "vsc",
+      "type": "vcs",
       "url": "git@github.com:aligent/magento-async-events.git"
     }
   ]
