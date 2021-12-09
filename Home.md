@@ -41,8 +41,10 @@ A factory by default is not setup, however reference implementations are provide
 <type name="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory">
     <arguments>
         <argument name="notifierClasses" xsi:type="array">
-            <item name="default" xsi:type="object">Aligent\AsyncEvent\Service\AsyncEvent\HttpNotifier</item>
+            <item name="http" xsi:type="object">Aligent\AsyncEvent\Service\AsyncEvent\HttpNotifier</item>
         </argument>
     </arguments>
 </type>
 ```
+
+Note that in this setup, the `name` of the notifier is what you'll be using to say which notifier a subscription should use. 
