@@ -14,11 +14,26 @@ An advantage of this is that lot of the core Magento data interfaces that are us
 
 The above code defines a `sales.order.created`. This asynchronous event will have some data that corresponds to the same interface as the orders API.
 
-How do we know?
+**How do we know?**
 
-If you open `path/webapi.xml` and find the API for get orders, we can see it's being powered by the same method of the same repository. Which means, you can pretty much turn any existing web API into a webhook. There are some caveats depending on the repositories, please see the warnings.
+If you open `Magento/Sales/etc/webapi.xml` and find the API for get orders, we can see it's being powered by the same method of the same repository.
+```xml
+    <route url="/V1/orders/:id" method="GET">
+        <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
+        <!-- ... -->
+    </route>
+```
+
+Which means, you can pretty much turn any existing web API into a webhook. There are some caveats depending on the repositories, please see the warnings.
 
 ### Creating subscribers
+Once you have an asynchronous event defined, the next step is to create a subscription. Here we will use an HTTPs subscription. The REST API can be used to create a new subscription
+
+```json
+{
+  "asyncEvent": {}
+}
+```
 
 ### Dispatching Async Event
 
