@@ -49,5 +49,12 @@ A factory by default is not setup, however reference implementations are provide
 
 Note that in this setup, the `name` of the notifier (`http` in this case) is what you'll be using to say which notifier a subscription should use. if you had multiple different notifiers, you have to configure them here.
 
-## Running Consumers
+## Consumers
+
 The `event.trigger.consumer` and the `event.retry.consumer` should be running in order to pick items from the queue and process them.
+
+i.e:
+```bash
+$ bin/magento queue:consumer:start event.trigger.consumer
+$ bin/magento queue:consumer:start event.retry.consumer
+```
