@@ -71,5 +71,7 @@ public function execute(Observer $observer): void
 }
 ```
 
-This just simply delegates it to the async events. Note that we dispatch `sales.order.created` and we provide the `id` argument. Note that you are not publishing the entire payload into the queue! Just enough information that is required by the service method you defined in `async_events.xml`
+This just simply delegates it to the async events. Note that we dispatch `sales.order.created` and we provide the `id` argument. Note that you are not publishing the entire payload into the queue! Just enough information that is required by the service method you defined in `async_events.xml`.
+
+If your queue consumers are running then as soon as an order is placed, it will be sent to all subscribers in real time.
 
