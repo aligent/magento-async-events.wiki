@@ -34,7 +34,7 @@ Enable the module with
 ## `NotifierFactory` Setup
 A factory by default is not setup, however reference implementations are provided. A simple factory and a HTTP notifier is provided as a reference. To use it include the following in a `di.xml`  
 
-```php
+```xml
 <preference for="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface"
             type="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory" />
 
