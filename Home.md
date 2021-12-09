@@ -47,4 +47,4 @@ A factory by default is not setup, however reference implementations are provide
 </type>
 ```
 
-Note that in this setup, the `name` of the notifier is what you'll be using to say which notifier a subscription should use. 
+Note that in this setup, the `name` of the notifier (`http` in this case) is what you'll be using to say which notifier a subscription should use. if you had multiple different notifiers, you have to configure them here.
