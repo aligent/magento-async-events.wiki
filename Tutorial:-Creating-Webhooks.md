@@ -8,9 +8,13 @@ An advantage of this is that lot of the core Magento data interfaces that are us
 In your module's etc directory, create a new `async_events.xml` file.
  
 ```xml
-<async_event name="sales.order.created">
-    <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
-</async_event>
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Aligent_AsyncEvents:etc/async_events.xsd">
+    <async_event name="sales.order.created">
+        <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
+    </async_event>
+</config>
 ```
 
 The above code defines a `sales.order.created`. This asynchronous event will have some data that corresponds to the same interface as the orders API.
