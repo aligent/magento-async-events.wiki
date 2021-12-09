@@ -47,4 +47,26 @@ curl --location --request POST 'https://magento.url/rest/V1/async_event' \
 In the above example, we're creating a subscription for `sales.order.created` which is the one we just defined in the previous step. We want that to be delivered to `https://example.com/order_handler`. We also provide a secret (this is useful to sign payloads). Finally it specifies to use the `http` notifier.
 
 ### Dispatching Async Event
-With an asynchronous event and one subscription setup, the only thing left is to dispatch it.
+With an asynchronous event and one subscription setup, the only thing left is to dispatch it. This is just simply publishing to the event queue.
+
+We want to dispatch this event after an order is placed. Therefore we will leverage the built-in `sales_order_save_commit_after` event. Create a new event observer for this event. You could also use a plugin if you wanted to trigger this in a different place.
+
+Then, inside our event handler we'll dispatch our asynchronous event with the required arguments to resolve that data.
+
+```php
+public function execute(Observer $observer): void
+{
+    /** @var Order $object */
+    $object = $observer->getEvent()->getData('order');
+
+    $this->publisher->publish(QueueMetadataInterface::EVENT_QUEUE, [
+        'sales.order.created',
+        $this->json->serialize([
+            'id' => $object->getId()
+        ])
+    ]);
+}
+```
+
+This just simply delegates it to the async events. Note that we dispatch `sales.order.created` and we provide the `id` argument. Note that you are not publishing the entire payload into the queue! Just enough information that is required by the service method you defined in `async_events.xml`
+
