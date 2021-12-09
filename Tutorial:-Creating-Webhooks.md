@@ -75,3 +75,5 @@ This just simply delegates it to the async events. Note that we dispatch `sales.
 
 If your queue consumers are running, then as soon as an order is placed, it will be sent to all subscribers in real time.
 
+i.e:
+`bin/magento queue:consumer:start event.trigger.consumer`
