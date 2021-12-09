@@ -12,8 +12,9 @@ For example, subscriber 1 might want to be notified via REST, subscriber 2 via S
 
 ## Example Async Event
 ```xml
-    <async_event name="sales.order.created">
-        <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
-    </async_event>
+<async_event name="sales.order.created">
+    <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
+</async_event>
 ```
+
 The above code defines an `async_event` named `sales.order.created` and when it is dispatched to its subscribers it will have the payload which is the return value of `Magento\Sales\Api\OrderRepositoryInterface::get`
