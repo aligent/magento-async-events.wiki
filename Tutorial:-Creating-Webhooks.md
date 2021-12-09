@@ -76,3 +76,4 @@ This just simply delegates it to the async events. Note that we dispatch `sales.
 If your queue consumers are running[[1]](https://github.com/aligent/magento-async-events/wiki#consumers), then as soon as an order is placed, it will be sent to all subscribers in real time.
 
 ### Notes
+1. [Async Events queue consumers](https://github.com/aligent/magento-async-events/wiki#consumers)
