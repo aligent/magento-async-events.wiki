@@ -16,7 +16,7 @@ The above code defines a `sales.order.created`. This asynchronous event will hav
 
 **How do we know?**
 
-If you open `Magento/Sales/etc/webapi.xml` and find the API for get orders, we can see it's being powered by the same method of the same repository.
+If you open `Magento/Sales/etc/webapi.xml` and find the web API definition for `Get /V1/orders/:id` we can see it's being powered by the same method of the same repository.
 ```xml
     <route url="/V1/orders/:id" method="GET">
         <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
@@ -29,11 +29,21 @@ Which means, you can pretty much turn any existing web API into a webhook. There
 ### Creating subscribers
 Once you have an asynchronous event defined, the next step is to create a subscription. Here we will use an HTTPs subscription. The REST API can be used to create a new subscription
 
-```json
-{
-  "asyncEvent": {}
-}
+```bash
+curl --location --request POST 'https://magento.url/rest/V1/async_event' \
+--header 'Authorization: Bearer TOKEN' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "asyncEvent": {
+        "event_name": "sales.order.created",
+        "recipient_url": "https://example.com/order_handler"
+        "verification_token": "supersecret",
+        "metadata": "http"
+    }
+}'
 ```
+
+In the above example, we're creating a subscription for `sales.order.created` whici is the one we just defined in the previous step. We want that to be delivered to `https://example.com/order_handler`. We also provide a secret (this is useful to sign payloads). Finally it specifies to use the `http` notifier.
 
 ### Dispatching Async Event
 
