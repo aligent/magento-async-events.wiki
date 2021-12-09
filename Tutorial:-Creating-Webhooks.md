@@ -73,4 +73,6 @@ public function execute(Observer $observer): void
 
 This just simply delegates it to the async events. Note that we dispatch `sales.order.created` and we provide the `id` argument. Note that you are not publishing the entire payload into the queue! (This might be useful in cases where your payload is just too big to fit into a queue message) Just enough information that is required by the service method you defined in `async_events.xml`.
 
-If your queue consumers are running, then as soon as an order is placed, it will be sent to all subscribers in real time.
+If your queue consumers are running[[1]](https://github.com/aligent/magento-async-events/wiki#consumers), then as soon as an order is placed, it will be sent to all subscribers in real time.
+
+### Notes
