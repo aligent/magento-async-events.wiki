@@ -43,7 +43,7 @@ curl --location --request POST 'https://magento.url/rest/V1/async_event' \
 }'
 ```
 
-In the above example, we're creating a subscription for `sales.order.created` whici is the one we just defined in the previous step. We want that to be delivered to `https://example.com/order_handler`. We also provide a secret (this is useful to sign payloads). Finally it specifies to use the `http` notifier.
+In the above example, we're creating a subscription for `sales.order.created` which is the one we just defined in the previous step. We want that to be delivered to `https://example.com/order_handler`. We also provide a secret (this is useful to sign payloads). Finally it specifies to use the `http` notifier.
 
 ### Dispatching Async Event
-
+With an asynchronous event and one subscription setup, the only thing left is to dispatch it.
