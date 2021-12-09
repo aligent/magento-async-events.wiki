@@ -5,7 +5,8 @@ Firstly, we'll need to define an asynchronous event so we can dispatch it. A def
 An advantage of this is that lot of the core Magento data interfaces that are used for web APIs can be reused. Which means, if those APIs ever get updated, you don't have to change a thing.
 
 ### Defining Async Event and Payload
-
+In your module's etc directory, create a new `async_events.xml` file.
+ 
 ```xml
 <async_event name="sales.order.created">
     <service class="Magento\Sales\Api\OrderRepositoryInterface" method="get"/>
