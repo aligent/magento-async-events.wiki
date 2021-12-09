@@ -51,7 +51,7 @@ Note that in this setup, the `name` of the notifier (`http` in this case) is wha
 
 ## Consumers
 
-The `event.trigger.consumer` and the `event.retry.consumer` should be running in order to pick items from the queue and process them.
+The `event.trigger.consumer` and the `event.retry.consumer` should be running in order to pick events from the queue and process them.
 
 i.e:
 ```bash
