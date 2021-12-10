@@ -35,7 +35,7 @@ Enable the module with
 A simple factory and a HTTP notifier is provided as a reference.
 
 ```xml
-Aligent\AsyncEvents\etc\di.xml
+<!-- Aligent\AsyncEvents\etc\di.xml -->
 
 <preference for="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface"
             type="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactory" />
