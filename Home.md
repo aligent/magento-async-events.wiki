@@ -32,7 +32,7 @@ Enable the module with
 2. `bin/magento setup:upgrade`
 
 ## `NotifierFactory` Setup
-A factory by default is not setup, however reference implementations are provided. A simple factory and a HTTP notifier is provided as a reference. To use it include the following in a `di.xml`  
+A simple factory and a HTTP notifier is provided as a reference.
 
 ```xml
 <preference for="Aligent\AsyncEvents\Service\AsyncEvent\NotifierFactoryInterface"
