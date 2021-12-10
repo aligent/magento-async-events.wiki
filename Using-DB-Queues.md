@@ -59,3 +59,5 @@ Under `YourVendorName/AsyncEvents/etc`, create and add the following files.
     </exchange>
 </config>
 ```
+
+## Retries
