@@ -8,21 +8,8 @@ Async Events allows you to define and process events asynchronously. A common us
 3. RabbitMQ (Recommended) [otherwise see configuring to use DB](https://github.com/aligent/magento-async-events/wiki/Using-DB-Queues)
 
 ## Getting Started
-It is recommended that you install this module via composer. It is not published on packigist yet, therefore you will have to include the url of this git repository in your `composer.json`
+It is recommended that you install this module via composer.
 
-```jsonc
-{
-  // ...
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "git@github.com:aligent/magento-async-events.git"
-    }
-  ]
-}
-```
-
-Then run
 `composer require aligent/async-events` to require it as a dependency via composer
 
 **If you are using RabbitMQ, you need to make sure that a config for `amqp` is present in your `env.php`**
